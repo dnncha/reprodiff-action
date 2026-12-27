@@ -1,0 +1,28 @@
+name: ReproDiff
+description: Check differential expression findings against a fixed baseline and write a job summary, MultiQC table and JUnit results.
+author: ReproDiff
+branding:
+  icon: git-pull-request
+  color: blue
+inputs:
+  baseline:
+    description: Path to the approved, complete CSV or TSV
+    required: true
+  candidate:
+    description: Path to the new, complete CSV or TSV
+    required: true
+  policy:
+    description: Optional ReproDiff policy JSON bound to the baseline
+    required: false
+  enforce:
+    description: Set to true to fail on review. Invalid inputs always fail.
+    required: false
+    default: 'false'
+outputs:
+  decision:
+    description: pass or review
+  reports:
+    description: Temporary directory of aggregate reports on this runner
+runs:
+  using: node24
+  main: action.cjs
