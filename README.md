@@ -9,7 +9,7 @@
 Add this step to an existing job after checkout and analysis. Both files must be present on the same runner. The action includes the CLI and uses the runner’s Node 24 runtime.
 
 ```yaml
-- uses: dnncha/reprodiff-action@v2.2.0
+- uses: dnncha/reprodiff-action@v2.2.1
   id: findings
   with:
     baseline: reference/results.tsv
@@ -23,7 +23,7 @@ The step posts a summary and emits a warning when a finding changes. Add `enforc
 Use Node.js 22 or newer. Copy these commands into a fresh directory.
 
 ```sh
-git clone --depth 1 --branch v2.2.0 https://github.com/dnncha/reprodiff-action.git
+git clone --depth 1 --branch v2.2.1 https://github.com/dnncha/reprodiff-action.git
 cd reprodiff-action
 node reprodiff.mjs example/baseline.tsv example/candidate.tsv --ci checks --advisory
 cat checks/summary.md
@@ -57,3 +57,7 @@ Both examples write advisory reports to `reprodiff-results/`. Run `multiqc repro
 The action publishes aggregate counts and thresholds to the job summary. The CLI writes aggregates to `summary.md`, `junit.xml` and `reprodiff_mqc.json`. These omit filenames and feature IDs. Review whether counts may be shared. Use trusted runners and never commit sensitive study data to public repositories.
 
 For local investigation add `--html review.html`. This file includes every input column. Keep it private, along with policies and detailed JSON. Open only trusted HTML. This release bundle includes the standalone executable and embedded offline viewer. See the [viewer](https://reprodiff.pages.dev/) for methods and validation. Research use only.
+
+## Licence
+
+ReproDiff and the bundled CLI are available under the [MIT licence](LICENSE). The embedded fonts retain the SIL Open Font License 1.1. See [Public Sans](LICENSE-PublicSans.txt) and [Source Serif 4](LICENSE-SourceSerif4.txt).
