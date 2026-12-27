@@ -13,13 +13,13 @@ jobs:
           persist-credentials: false
       - name: Compare the two example tables
         id: changed
-        uses: dnncha/reprodiff-action@049369260e7c410db9e99218e3583d1868bda9ad
+        uses: dnncha/reprodiff-action@1f3a915836028c3433bdbe0c5d1ed3f46d22b41b
         with:
           baseline: example/baseline.tsv
           candidate: example/candidate.tsv
       - name: Confirm an unchanged baseline passes in strict mode
         id: unchanged
-        uses: dnncha/reprodiff-action@049369260e7c410db9e99218e3583d1868bda9ad
+        uses: dnncha/reprodiff-action@1f3a915836028c3433bdbe0c5d1ed3f46d22b41b
         with:
           baseline: example/baseline.tsv
           candidate: example/baseline.tsv
